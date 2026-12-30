@@ -2262,6 +2262,7 @@ with tab_logs:
                             bg_style = "background-color: rgba(244, 63, 94, 0.12); padding: 2px 4px; border-radius: 4px;" if is_err else ""
                             log_rows.append(f"<div style='color: {color}; font-weight: {font_weight}; {bg_style} margin-bottom: 2px;'>{line}</div>")
 
+                        logs_html = "".join(log_rows) if log_rows else '<span style="color: #666666;">No logs available</span>'
                         st.markdown(
                             f"""
                             <div style="
@@ -2276,7 +2277,7 @@ with tab_logs:
                                 font-size: 11px;
                                 line-height: 1.45;
                             ">
-                                {''.join(log_rows) if log_rows else '<span style=\"color: #666666;\">No logs available</span>'}
+                                {logs_html}
                             </div>
                             """,
                             unsafe_allow_html=True,
