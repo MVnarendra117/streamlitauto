@@ -1,0 +1,14 @@
+[client]
+showErrorDetails = "type"
+toolbarMode = "minimal"
+
+[server]
+disconnectedSessionTTL = 86400
+
+[theme]
+base = "dark"
+primaryColor = "#3b82f6"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#181818"
+textColor = "#f4f4f5"
+font = "sans serif"

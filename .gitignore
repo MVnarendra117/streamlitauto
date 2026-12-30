@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+screenshots/
+.env
+*.log
+
+# Learned step-mapping corrections are workspace-specific, not source
+overrides/*.json
+!overrides/.gitkeep
