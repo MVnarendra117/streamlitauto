@@ -2630,6 +2630,7 @@ with tab_logs:
             esc_l = l.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             formatted_console_rows.append(f"<div style='color:{c}; font-weight:{w}; margin-bottom: 2px; font-family:monospace;'>{esc_l}</div>")
 
+        console_rows_html = "".join(formatted_console_rows) if formatted_console_rows else '<span style="color:#666666;">No log entries matched your filter.</span>'
         st.markdown(
             f"""
             <div style="
@@ -2645,7 +2646,7 @@ with tab_logs:
                 font-size: 12px;
                 line-height: 1.48;
             ">
-                {''.join(formatted_console_rows) if formatted_console_rows else '<span style=\"color:#666666;\">No log entries matched your filter.</span>'}
+                {console_rows_html}
             </div>
             """,
             unsafe_allow_html=True,
