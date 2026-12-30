@@ -279,6 +279,15 @@ def run_test_suite(
     on_log = suite_logger
     profile["on_log"] = on_log
 
+    linux_headless_host = sys.platform.startswith("linux") and not (
+        os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+    )
+    if linux_headless_host:
+        if show_browser and on_log:
+            on_log("⚠️ Visible browser windows aren't available on this host; using headless Chromium.")
+        show_browser = False
+        browser_channel = "chromium"
+
     if on_log:
         on_log(f"🚀 Initializing Playwright browser (show_browser={show_browser}, channel={browser_channel})...")
         on_log(f"📋 Loaded {len(test_cases)} test case(s) for execution")

@@ -1445,10 +1445,22 @@ with tab_run:
                     help="Microsoft Edge is recommended on Windows enterprise workstations.",
                 )
 
+            show_browser_supported = not (
+                sys.platform.startswith("linux")
+                and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+            )
             show_browser = st.checkbox(
-                "Launch visible browser window (uncheck for headless mode)",
-                value=st.session_state.get("run_show_browser", True),
+                "Launch visible browser window (uncheck for headless mode)"
+                if show_browser_supported
+                else "Visible browser window unavailable on this host",
+                value=st.session_state.get("run_show_browser", show_browser_supported),
                 key="run_show_browser",
+                disabled=not show_browser_supported,
+                help=(
+                    "Hosted Linux environments have no display server, so browser automation runs headless."
+                    if not show_browser_supported
+                    else "Show the browser on this Windows desktop while tests run."
+                ),
             )
 
             btn_label = f"Launch execution ({selected_count} test cases)"
